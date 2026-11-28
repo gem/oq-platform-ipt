@@ -429,7 +429,7 @@ def make_function(func_name, exp_path, tab_id, subtab_id, example):
             for xpath in example['xpath']:
                 ret_tag = pla.xpath_finduniq(xpath, times=500)
 
-            with open(exp_filename, 'r', 'utf-8') as exp_file:
+            with open(exp_filename, mode='r', mode='utf-8') as exp_file:
                 expected = exp_file.read()
 
             ret = ret_tag.get_attribute("value")
@@ -438,16 +438,16 @@ def make_function(func_name, exp_path, tab_id, subtab_id, example):
             if ret.strip() != expected.strip():
                 # Turn on to save expected vs received with single test run
                 if not GEM_IPT_CLEAN_ALL:
-                    with open('/tmp/rec.log', 'w') as rec:
+                    with open('/tmp/rec.log', mode='w') as rec:
                         rec.write(ret.strip())
-                    with open('/tmp/exp.log', 'w') as exp:
+                    with open('/tmp/exp.log', mode='w') as exp:
                         exp.write(expected.strip())
 
                 ret_filename = os.path.join(
                     "retrived_%d.%s" % (
                         tab_id * 1000 + example['exa_id'] * 10 + subtab_id,
                         example['sfx']))
-                with open(ret_filename, 'w', 'utf-8') as ret_file:
+                with open(ret_filename, mode='w', encoding='utf-8') as ret_file:
                     ret_file.write(ret)
             self.assertEqual(ret.strip(), expected.strip())
         elif 'zipfile' in example:
