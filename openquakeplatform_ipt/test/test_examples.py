@@ -429,7 +429,7 @@ def make_function(func_name, exp_path, tab_id, subtab_id, example):
             for xpath in example['xpath']:
                 ret_tag = pla.xpath_finduniq(xpath, times=500)
 
-            with open(exp_filename, mode='r', mode='utf-8') as exp_file:
+            with open(exp_filename, mode='r', encoding='utf-8') as exp_file:
                 expected = exp_file.read()
 
             ret = ret_tag.get_attribute("value")
